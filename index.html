@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina - Personal AI Assistant</title>
+    <!-- Modern Typography - Lloyds Inspired -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- Markdown Parser (Marked) for AI chat rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Overlay for Login -->
+    <div id="login-modal" class="modal active">
+        <div class="modal-content card">
+            <h2 style="font-family: 'Lora', serif; margin-bottom: 10px;">Sign in to Lumina</h2>
+            <p>Welcome back. Please enter your credentials to access your banking dashboard.</p>
+            <input type="text" id="username-input" placeholder="Username (e.g. user1)">
+            <input type="password" id="password-input" placeholder="Password (password123)">
+            <button id="login-btn" class="btn-primary" style="width: 100%;">Secure Login</button>
+            <p class="small-text mt-10">New usernames will automatically generate a profile.</p>
+        </div>
+    </div>
+
+    <!-- API Key Settings Modal -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content card">
+            <h2 style="font-family: 'Lora', serif; margin-bottom: 10px;">AI Settings</h2>
+            <p>Please configure your Google Gemini API key to enable the AI Relationship Manager.</p>
+            <input type="password" id="settings-api-key-input" placeholder="Enter Gemini API Key (AIzaSy...)">
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <button id="save-settings-btn" class="btn-primary" style="flex: 1;">Save</button>
+                <button id="close-settings-btn" class="btn-outline" style="flex: 1;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div id="app" class="layout hidden">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <ion-icon name="horse"></ion-icon>
+                <span>Lumina</span>
+            </div>
+            <nav>
+                <div class="nav-item active" data-target="dashboard">
+                    <ion-icon name="grid-outline"></ion-icon>
+                    Dashboard
+                </div>
+                <div class="nav-item" data-target="vacation">
+                    <ion-icon name="airplane-outline"></ion-icon>
+                    Vacation Planner
+                </div>
+                <div class="nav-item" data-target="bills">
+                    <ion-icon name="receipt-outline"></ion-icon>
+                    Bill Payments
+                </div>
+                <div class="nav-item" data-target="savings">
+                    <ion-icon name="trending-up-outline"></ion-icon>
+                    Wealth & Savings
+                </div>
+                <div class="nav-item" id="nav-settings">
+                    <ion-icon name="settings-outline"></ion-icon>
+                    Settings
+                </div>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar gradient-bg">U</div>
+                <div class="user-info">
+                    <span class="name" id="sidebar-user-name">User</span>
+                    <span class="role">Premium Member</span>
+                </div>
+                <button id="logout-key-btn" class="icon-btn ml-auto"><ion-icon name="log-out-outline"></ion-icon></button>
+            </div>
+        </aside>
+
+        <!-- Dynamic Main Content Views -->
+        <main class="main-content">
+            <header>
+                <h1 id="page-title">Overview Dashboard</h1>
+            </header>
+            
+            <section id="dashboard" class="page active">
+                <div class="balance-card card gradient-bg">
+                    <h3>Liquid Assets</h3>
+                    <div class="amount" id="dash-balance">$24,562.00</div>
+                    <p class="growth-text" style="font-weight: 600;"><ion-icon name="trending-up-outline"></ion-icon> +2.4% from last month</p>
+                </div>
+                <div class="grid-2-col mt-20">
+                    <div class="stat-card card">
+                        <h4>Monthly Spending</h4>
+                        <div class="stat-amount" id="dash-monthly-spend">$1,240.00</div>
+                    </div>
+                     <div class="stat-card card" style="cursor: pointer;" onclick="document.querySelector('[data-target=\'bills\']').click()">
+                        <h4>Upcoming Bills</h4>
+                        <div class="stat-amount" id="dash-bill-count" style="color: var(--brand-green);">2 Bills Due</div>
+                        <p class="small-text">Click to view</p>
+                    </div>
+                </div>
+
+                <!-- Spend Pattern Analysis Module -->
+                <div class="card highlight-border mt-20" style="border-left-color: var(--success-color);">
+                    <div class="pattern-header">
+                        <ion-icon name="analytics-outline"></ion-icon>
+                        <h3>Spend Pattern Analysis</h3>
+                    </div>
+                    <p>Great job! You spent <strong>$840 less</strong> than your typical monthly average this cycle.</p>
+                    <div class="pitch-action mt-10">
+                        <span>Move this unspent cash to <strong>1 Year Fixed Rate Cash ISA (4.00% AER)</strong> to accelerate your vacation goal?</span>
+                        <button class="btn-primary" onclick="document.querySelector('[data-target=\'savings\']').click()">View Products</button>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="card mt-20">
+                    <div class="card-header" style="border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 10px;">
+                        <h3>Recent Transactions</h3>
+                    </div>
+                    <ul class="bill-list" id="transactions-list">
+                        <!-- Populated dynamically via JS -->
+                    </ul>
+                </div>
+            </section>
+            
+            <section id="vacation" class="page hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Vacation Goal Tracker</h2>
+                        <button class="btn-primary" id="btn-ask-vacation">Ask AI for Advice</button>
+                    </div>
+                    <div class="vacation-target mt-20">
+                        <div class="vacation-image" style="background: #F0F7F4; color: var(--brand-green);">✈️</div>
+                        <div class="vacation-details">
+                            <h3>Summer in Paris</h3>
+                            <p>Target: $5,000 by June 2026</p>
+                            <div class="progress-bar-container" style="background: #E0E0E0;">
+                                <div class="progress-bar" style="width: 45%; background: var(--brand-green);"></div>
+                            </div>
+                            <p class="small-text">$2,250 Saved</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="bills" class="page hidden">
+                <div class="card">
+                     <div class="card-header">
+                         <h2>Upcoming Bills</h2>
+                         <button class="btn-primary" id="btn-ask-bills">Optimize Cashflow</button>
+                     </div>
+                     <ul class="bill-list mt-20">
+                         <li class="bill-item" style="background: #F9F9F9; border: 1px solid #EEE;">
+                             <div class="bill-info">
+                                <ion-icon name="flash-outline" style="color: var(--brand-green);"></ion-icon>
+                                <span>Electric Utility</span>
+                             </div>
+                             <div class="bill-action">
+                                <span>$120 (Due May 10)</span>
+                                <button class="btn-outline" onclick="payBill(this, 120, 'Electric Utility')">Pay Now</button>
+                             </div>
+                        </li>
+                         <li class="bill-item" style="background: #F9F9F9; border: 1px solid #EEE;">
+                             <div class="bill-info">
+                                <ion-icon name="wifi-outline" style="color: var(--brand-green);"></ion-icon>
+                                <span>Internet Service</span>
+                             </div>
+                             <div class="bill-action">
+                                <span>$60 (Due May 15)</span>
+                                <button class="btn-outline" onclick="payBill(this, 60, 'Internet Service')">Pay Now</button>
+                             </div>
+                        </li>
+                     </ul>
+                </div>
+            </section>
+
+            <section id="savings" class="page hidden">
+                 <!-- Active Savings Portfolio -->
+                 <div class="card" style="margin-bottom: 20px;">
+                     <div class="card-header">
+                         <h2>My Active Savings</h2>
+                     </div>
+                     <div id="active-savings-container" class="mt-20">
+                         <p class="small-text" style="color: #666;">You haven't opened any savings products yet.</p>
+                     </div>
+                 </div>
+
+                 <div class="card">
+                     <div class="card-header">
+                         <h2>High-Yield Recommendations</h2>
+                         <button class="btn-primary" id="btn-ask-invest">Analyze My Risk</button>
+                     </div>
+                     <ul class="savings-list mt-20">
+                         <li class="savings-item highlight-border" style="background: #F0F7F4; border-color: var(--brand-green);">
+                             <div class="product-info">
+                                 <strong style="color: var(--brand-dark);">1 Year Fixed Rate Cash ISA</strong>
+                                 <p>Tax-free interest • 1 year term</p>
+                             </div>
+                             <div class="product-rate">
+                                <span style="color: var(--brand-green);">4.00% AER</span>
+                                <button class="btn-primary" onclick="openProduct('1 Year Fixed Rate Cash ISA')">Apply</button>
+                             </div>
+                         </li>
+                         <li class="savings-item" style="background: #F9F9F9; border: 1px solid #EEE;">
+                             <div class="product-info">
+                                 <strong>2 Year Fixed Rate Cash ISA</strong>
+                                 <p>Tax-free interest • 2 year term</p>
+                             </div>
+                             <div class="product-rate">
+                                4.50% AER
+                                <button class="btn-outline" onclick="openProduct('2 Year Fixed Rate Cash ISA')">Apply</button>
+                             </div>
+                         </li>
+                         <li class="savings-item" style="background: #F9F9F9; border: 1px solid #EEE;">
+                             <div class="product-info">
+                                 <strong>Club Lloyds Saver</strong>
+                                 <p>Variable rate • Instant access</p>
+                             </div>
+                             <div class="product-rate">
+                                Up to 1.20% AER
+                                <button class="btn-outline" onclick="openProduct('Club Lloyds Saver')">Open</button>
+                             </div>
+                         </li>
+                         <li class="savings-item" style="background: #F9F9F9; border: 1px solid #EEE;">
+                             <div class="product-info">
+                                 <strong>Standard Saver</strong>
+                                 <p>Variable rate • Instant access</p>
+                             </div>
+                             <div class="product-rate">
+                                1.00% AER
+                                <button class="btn-outline" onclick="openProduct('Standard Saver')">Open</button>
+                             </div>
+                         </li>
+                     </ul>
+                 </div>
+            </section>
+        </main>
+
+        <!-- AI Assistant Sidebar Overlay -->
+        <aside class="ai-sidebar">
+            <div class="ai-header">
+                <div class="ai-title">
+                    <ion-icon name="sparkles"></ion-icon>
+                    Relationship Manager
+                </div>
+                <div class="ai-status" style="display:flex;align-items:center;">Online <button id="close-chat-mobile" class="icon-btn hidden-desktop" style="width:28px;height:28px;font-size:1.2rem;"><ion-icon name="close"></ion-icon></button></div>
+            </div>
+            <div class="chat-history" id="chat-history">
+                <div class="message ai-message">
+                    Welcome! I'm your intelligent <strong>Relationship Manager</strong> powered by Gemini. <br><br>I can help you plan your Paris trip, manage your cash flow for upcoming bills, or recommend investment products. How can I assist you today?
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <div class="input-container">
+                    <input type="text" id="chat-input" placeholder="Type your message...">
+                    <button id="send-btn" class="send-icon-btn"><ion-icon name="send"></ion-icon></button>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Mobile Chat Floating Action Button -->
+        <button id="mobile-chat-toggle" class="fab"><ion-icon name="sparkles"></ion-icon></button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

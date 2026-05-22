@@ -18,14 +18,84 @@
     <div id="toast-container" class="toast-container"></div>
 
     <!-- Overlay for Login -->
-    <div id="login-modal" class="modal active">
-        <div class="modal-content card">
-            <h2 style="font-family: 'Lora', serif; margin-bottom: 10px;">Sign in to Lumina</h2>
-            <p>Welcome back. Please enter your credentials to access your banking dashboard.</p>
-            <input type="text" id="username-input" placeholder="Username (e.g. user1)">
-            <input type="password" id="password-input" placeholder="Password (password123)">
-            <button id="login-btn" class="btn-primary" style="width: 100%;">Secure Login</button>
-            <p class="small-text mt-10">New usernames will automatically generate a profile.</p>
+    <div id="login-modal" class="modal active login-fullpage">
+        <div class="login-split-card">
+            <!-- Left Panel: Superpowers Showcase -->
+            <div class="login-showcase-panel">
+                <div class="login-showcase-header">
+                    <div class="l-badge">🏦 LLOYDS BANK</div>
+                    <h1 style="font-size: 2.8rem; margin: 8px 0 2px;">Lumina</h1>
+                    <p class="l-tagline">Elite AI Relationship Manager & Wealth Coach</p>
+                </div>
+                
+                <div class="login-capabilities">
+                    <div class="lc-item">
+                        <div class="lc-icon">💸</div>
+                        <div class="lc-details">
+                            <h3>Subscription Trap Detector</h3>
+                            <p>Instantly scan and flag unused recurring charges. Animate savings cancellations and reclaim your cash.</p>
+                        </div>
+                    </div>
+                    <div class="lc-item">
+                        <div class="lc-icon">🔮</div>
+                        <div class="lc-details">
+                            <h3>30-Day Cash Flow Crystal Ball</h3>
+                            <p>Visualise daily liquid assets with a high-fidelity SVG chart. Live warning signals keep you above the £500 zone.</p>
+                        </div>
+                    </div>
+                    <div class="lc-item">
+                        <div class="lc-icon">🧠</div>
+                        <div class="lc-details">
+                            <h3>Life Event AI Coach</h3>
+                            <p>Navigate key transitions (marriage, study, home buying) with modular checklists and custom AI plans.</p>
+                        </div>
+                    </div>
+                    <div class="lc-item">
+                        <div class="lc-icon">💭</div>
+                        <div class="lc-details">
+                            <h3>Daily Financial Check-in</h3>
+                            <p>A smart onboarding flow that adjusts the AI tone and UI based on your mental health and focus.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="login-showcase-footer">
+                    <span>⚡ Powered by Google Gemini Pro</span>
+                </div>
+            </div>
+
+            <!-- Right Panel: Login Credentials Form -->
+            <div class="login-form-panel">
+                <div class="login-form-content">
+                    <div class="lf-logo">🟢</div>
+                    <h2 style="font-size: 1.6rem; margin-bottom: 6px;">Secure Client Access</h2>
+                    <p class="lf-sub">Enter your credentials to unlock your personalized vault.</p>
+                    
+                    <div class="lf-input-group">
+                        <label for="username-input">Username</label>
+                        <input type="text" id="username-input" placeholder="">
+                    </div>
+                    
+                    <div class="lf-input-group">
+                        <label for="password-input">Password</label>
+                        <input type="password" id="password-input" placeholder="">
+                    </div>
+                    
+                    <button id="login-btn" class="btn-login-submit">Authenticate Securely</button>
+                    
+                    <!-- Quick Demo Credentials Filler -->
+                    <div class="demo-creds-box">
+                        <span class="dcb-label">SELECT A DEMO IDENTITY:</span>
+                        <div class="dcb-buttons">
+                            <button class="btn-demo-fill" data-user="pavani" data-pass="password123">👩‍💻 Pavani (Premium)</button>
+                            <button class="btn-demo-fill" data-user="user1" data-pass="password123">👤 Alice</button>
+                            <button class="btn-demo-fill" data-user="user2" data-pass="password123">👤 Bob</button>
+                        </div>
+                    </div>
+                    
+                    <p class="small-text mt-20" style="color: #666; text-align: center;">New identities will auto-generate clean portfolios on the fly.</p>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -39,6 +109,100 @@
                 <button id="save-settings-btn" class="btn-primary" style="flex: 1;">Save</button>
                 <button id="close-settings-btn" class="btn-outline" style="flex: 1;">Cancel</button>
             </div>
+        </div>
+    </div>
+
+    <!-- Daily Check-in Wizard Modal -->
+    <div id="checkin-modal" class="modal">
+        <div class="checkin-wizard">
+
+            <!-- Step dots indicator -->
+            <div class="checkin-steps">
+                <div class="checkin-step-dot active" id="dot-0"></div>
+                <div class="checkin-step-dot" id="dot-1"></div>
+                <div class="checkin-step-dot" id="dot-2"></div>
+            </div>
+
+            <!-- STEP 0: Greeting -->
+            <div class="checkin-panel active" id="checkin-step-0">
+                <div class="checkin-icon">✨</div>
+                <h2 class="checkin-title" id="checkin-greeting-title">Good morning!</h2>
+                <p class="checkin-subtitle">Let's personalise your experience for today.<br>This takes just 2 quick questions.</p>
+                <button class="btn-checkin-primary" id="checkin-start-btn">Let's Go →</button>
+                <button class="btn-checkin-skip" id="checkin-skip-btn">Skip for now</button>
+            </div>
+
+            <!-- STEP 1: Mood -->
+            <div class="checkin-panel" id="checkin-step-1">
+                <div class="checkin-icon">💭</div>
+                <h2 class="checkin-title">How are you feeling about your finances today?</h2>
+                <p class="checkin-subtitle">Be honest — your AI assistant adjusts its tone accordingly.</p>
+                <div class="checkin-options" id="mood-options">
+                    <div class="checkin-option" data-mood="confident" data-emoji="😊" data-label="Confident &amp; On Track">
+                        <span class="co-emoji">😊</span>
+                        <span class="co-label">Confident &amp; On Track</span>
+                    </div>
+                    <div class="checkin-option" data-mood="okay" data-emoji="😐" data-label="Doing Okay">
+                        <span class="co-emoji">😐</span>
+                        <span class="co-label">Doing Okay</span>
+                    </div>
+                    <div class="checkin-option" data-mood="worried" data-emoji="😟" data-label="Worried &amp; Need Help">
+                        <span class="co-emoji">😟</span>
+                        <span class="co-label">Worried &amp; Need Help</span>
+                    </div>
+                    <div class="checkin-option" data-mood="growth" data-emoji="🚀" data-label="Ready to Grow">
+                        <span class="co-emoji">🚀</span>
+                        <span class="co-label">Ready to Grow</span>
+                    </div>
+                </div>
+                <button class="btn-checkin-primary disabled" id="checkin-mood-next" disabled>Next →</button>
+            </div>
+
+            <!-- STEP 2: Intent -->
+            <div class="checkin-panel" id="checkin-step-2">
+                <div class="checkin-icon">🎯</div>
+                <h2 class="checkin-title">What brings you here today?</h2>
+                <p class="checkin-subtitle">Select all that apply — we'll highlight the right sections for you.</p>
+                <div class="checkin-options intent-grid" id="intent-options">
+                    <div class="checkin-option intent-opt" data-intent="spending" data-nav="dashboard">
+                        <span class="co-emoji">📊</span>
+                        <span class="co-label">Review my spending</span>
+                    </div>
+                    <div class="checkin-option intent-opt" data-intent="bills" data-nav="bills">
+                        <span class="co-emoji">💳</span>
+                        <span class="co-label">Manage bills</span>
+                    </div>
+                    <div class="checkin-option intent-opt" data-intent="subscriptions" data-nav="subscriptions">
+                        <span class="co-emoji">🔄</span>
+                        <span class="co-label">Check subscriptions</span>
+                    </div>
+                    <div class="checkin-option intent-opt" data-intent="savings" data-nav="savings">
+                        <span class="co-emoji">💰</span>
+                        <span class="co-label">Grow my savings</span>
+                    </div>
+                    <div class="checkin-option intent-opt" data-intent="life-event" data-nav="life-events">
+                        <span class="co-emoji">🏠</span>
+                        <span class="co-label">A life event</span>
+                    </div>
+                    <div class="checkin-option intent-opt" data-intent="chat" data-nav="dashboard">
+                        <span class="co-emoji">💬</span>
+                        <span class="co-label">Just chat with AI</span>
+                    </div>
+                </div>
+                <button class="btn-checkin-primary disabled" id="checkin-intent-next" disabled>See My Plan →</button>
+            </div>
+
+            <!-- STEP 3: Summary -->
+            <div class="checkin-panel" id="checkin-step-3">
+                <div class="checkin-icon" id="checkin-summary-emoji">✅</div>
+                <h2 class="checkin-title" id="checkin-summary-title">You're all set!</h2>
+                <p class="checkin-subtitle" id="checkin-summary-sub">Here's your personalised view for today.</p>
+                <div class="checkin-summary-card" id="checkin-summary-card">
+                    <!-- Populated by JS -->
+                </div>
+                <button class="btn-checkin-primary" id="checkin-done-btn">Open My Dashboard →</button>
+            </div>
+
         </div>
     </div>
 
@@ -66,7 +230,19 @@
                 </div>
                 <div class="nav-item" data-target="savings">
                     <ion-icon name="trending-up-outline"></ion-icon>
-                    Wealth & Savings
+                    Wealth &amp; Savings
+                </div>
+                <div class="nav-item" data-target="subscriptions">
+                    <ion-icon name="card-outline"></ion-icon>
+                    Subscriptions
+                </div>
+                <div class="nav-item" data-target="life-events">
+                    <ion-icon name="heart-outline"></ion-icon>
+                    Life Events
+                </div>
+                <div class="nav-item" data-target="insights">
+                    <ion-icon name="journal-outline"></ion-icon>
+                    Insights Log
                 </div>
                 <div class="nav-item" id="nav-settings">
                     <ion-icon name="settings-outline"></ion-icon>
@@ -87,6 +263,7 @@
         <main class="main-content">
             <header>
                 <h1 id="page-title">Overview Dashboard</h1>
+                <button id="btn-manual-checkin" class="btn-checkin-trigger" onclick="showCheckinWizard()"><ion-icon name="sparkles-outline"></ion-icon> Need &amp; Mood Check-in</button>
             </header>
             
             <section id="dashboard" class="page active">
@@ -117,6 +294,37 @@
                     <div class="pitch-action mt-10">
                         <span>Move this unspent cash to <strong>1 Year Fixed Rate Cash ISA (4.00% AER)</strong> to accelerate your vacation goal?</span>
                         <button class="btn-primary" onclick="document.querySelector('[data-target=\'savings\']').click()">View Products</button>
+                    </div>
+                </div>
+
+                <!-- 30-Day Cash Flow Crystal Ball -->
+                <div class="card mt-20 forecast-card" id="forecast-card">
+                    <div class="forecast-header">
+                        <div>
+                            <h3>30-Day Cash Flow Forecast</h3>
+                            <p class="forecast-subtitle"><ion-icon name="sparkles"></ion-icon> AI-powered 30-day balance projection</p>
+                        </div>
+                        <div class="forecast-badge-lowest" id="forecast-lowest-badge">
+                            <ion-icon name="trending-down-outline"></ion-icon>
+                            <span>Calculating…</span>
+                        </div>
+                    </div>
+                    <!-- SVG chart injected by JS -->
+                    <div id="forecast-chart-container" class="forecast-chart-wrapper"></div>
+                    <!-- Key stats row -->
+                    <div class="forecast-stats" id="forecast-stats">
+                        <div class="forecast-stat">
+                            <span class="fstat-label">Avg Daily Balance</span>
+                            <span class="fstat-value" id="fstat-avg">–</span>
+                        </div>
+                        <div class="forecast-stat">
+                            <span class="fstat-label">Lowest Projected</span>
+                            <span class="fstat-value fstat-danger" id="fstat-low">–</span>
+                        </div>
+                        <div class="forecast-stat">
+                            <span class="fstat-label">Days Above Safe Zone</span>
+                            <span class="fstat-value fstat-safe" id="fstat-safe">–</span>
+                        </div>
                     </div>
                 </div>
 
@@ -242,6 +450,157 @@
                      </ul>
                  </div>
             </section>
+
+            <!-- ===================== FEATURE 1: SUBSCRIPTIONS PAGE ===================== -->
+            <section id="subscriptions" class="page hidden">
+                <div class="card subs-summary-card">
+                    <div class="subs-summary-inner">
+                        <div class="subs-total-block">
+                            <p class="subs-label">Total Monthly Cost</p>
+                            <div class="subs-total-amount" id="subs-total-monthly">£0.00</div>
+                        </div>
+                        <div class="subs-divider"></div>
+                        <div class="subs-savings-block" id="subs-savings-block">
+                            <ion-icon name="leaf-outline" class="subs-leaf-icon"></ion-icon>
+                            <div>
+                                <p class="subs-label">Potential Monthly Savings</p>
+                                <div class="subs-savings-amount" id="subs-potential-savings">£0.00</div>
+                                <p class="small-text" style="color:#888;" id="subs-flagged-count">No unused subscriptions flagged</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-subs-ai" id="btn-ask-subs">
+                        <ion-icon name="sparkles"></ion-icon>
+                        Ask AI to Negotiate
+                    </button>
+                </div>
+
+                <div class="card mt-20">
+                    <div class="card-header" style="border-bottom: 1px solid #eee; padding-bottom: 14px; margin-bottom: 6px;">
+                        <h3>Detected Subscriptions</h3>
+                        <span class="small-text" id="subs-unused-hint" style="color: var(--danger-color); font-weight: 600;"></span>
+                    </div>
+                    <ul class="subs-list" id="subs-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ===================== FEATURE 3: LIFE EVENTS PAGE ===================== -->
+            <section id="life-events" class="page hidden">
+                <div class="le-hero card">
+                    <div class="le-hero-icon"><ion-icon name="compass-outline"></ion-icon></div>
+                    <div>
+                        <h2 class="le-hero-title">What's Happening in Your Life?</h2>
+                        <p class="le-hero-sub">Tell us about a major life change and get a personalised financial action plan.</p>
+                    </div>
+                </div>
+
+                <div class="le-grid mt-20" id="le-event-grid">
+                    <div class="le-card" data-event="home">
+                        <span class="le-emoji">🏠</span>
+                        <span class="le-label">Buying a Home</span>
+                        <span class="le-check-mark"><ion-icon name="checkmark-circle"></ion-icon></span>
+                    </div>
+                    <div class="le-card" data-event="baby">
+                        <span class="le-emoji">👶</span>
+                        <span class="le-label">Having a Baby</span>
+                        <span class="le-check-mark"><ion-icon name="checkmark-circle"></ion-icon></span>
+                    </div>
+                    <div class="le-card" data-event="job">
+                        <span class="le-emoji">💼</span>
+                        <span class="le-label">Changing Jobs</span>
+                        <span class="le-check-mark"><ion-icon name="checkmark-circle"></ion-icon></span>
+                    </div>
+                    <div class="le-card" data-event="wedding">
+                        <span class="le-emoji">💍</span>
+                        <span class="le-label">Getting Married</span>
+                        <span class="le-check-mark"><ion-icon name="checkmark-circle"></ion-icon></span>
+                    </div>
+                    <div class="le-card" data-event="study">
+                        <span class="le-emoji">🎓</span>
+                        <span class="le-label">Going Back to Study</span>
+                        <span class="le-check-mark"><ion-icon name="checkmark-circle"></ion-icon></span>
+                    </div>
+                    <div class="le-card" data-event="relocate">
+                        <span class="le-emoji">✈️</span>
+                        <span class="le-label">Relocating Abroad</span>
+                        <span class="le-check-mark"><ion-icon name="checkmark-circle"></ion-icon></span>
+                    </div>
+                </div>
+
+                <!-- Animated checklist panel - shown when a card is selected -->
+                <div class="le-checklist-panel" id="le-checklist-panel">
+                    <div class="le-checklist-header">
+                        <div class="le-checklist-title-row">
+                            <span id="le-checklist-emoji" class="le-checklist-emoji"></span>
+                            <h3 id="le-checklist-title">Financial Action Checklist</h3>
+                        </div>
+                        <div class="le-progress-container">
+                            <div class="le-progress-bar-wrap">
+                                <div class="le-progress-bar-fill" id="le-progress-fill"></div>
+                            </div>
+                            <span class="le-progress-label" id="le-progress-label">0 / 0 completed</span>
+                        </div>
+                    </div>
+                    <ul class="le-checklist-items" id="le-checklist-items">
+                        <!-- Populated by JS -->
+                    </ul>
+                    <button class="btn-le-ai" id="btn-le-ai-plan">
+                        <ion-icon name="sparkles"></ion-icon>
+                        Get My Personalised AI Plan
+                    </button>
+                </div>
+            </section>
+
+            <!-- ===================== FEATURE 4: INSIGHTS LOG PAGE ===================== -->
+            <section id="insights" class="page hidden">
+                <div class="le-hero card" style="background: linear-gradient(135deg, #016645, #004d33); color: #fff;">
+                    <div class="le-hero-icon"><ion-icon name="journal-outline" style="color: #fff;"></ion-icon></div>
+                    <div>
+                        <h2 class="le-hero-title" style="color: #fff;">Lumina Insights Log</h2>
+                        <p class="le-hero-sub" style="color: rgba(255,255,255,0.85);">A timeline of your past inquiries and financial interest highlights parsed by AI.</p>
+                    </div>
+                </div>
+
+                <!-- Insights Summary Stats -->
+                <div class="grid-3-col mt-20">
+                    <div class="stat-card card">
+                        <h4>Total Inquiries</h4>
+                        <div class="stat-amount" id="insights-total-queries" style="color: var(--brand-green);">0</div>
+                        <p class="small-text">Past assistant interactions</p>
+                    </div>
+                    <div class="stat-card card">
+                        <h4>Primary Focus Area</h4>
+                        <div class="stat-amount" id="insights-primary-focus" style="font-size: 1.4rem; padding-top: 10px; color: var(--brand-dark);">None Yet</div>
+                        <p class="small-text">Based on your queries</p>
+                    </div>
+                    <div class="stat-card card">
+                        <h4>Last Checked</h4>
+                        <div class="stat-amount" id="insights-last-date" style="font-size: 1.4rem; padding-top: 10px; color: var(--brand-dark);">Never</div>
+                        <p class="small-text">Most recent interaction</p>
+                    </div>
+                </div>
+
+                <div class="grid-2-col mt-20" style="grid-template-columns: 1fr 1.5fr; gap: 20px;">
+                    <!-- Interest Focus Breakdown -->
+                    <div class="card">
+                        <h3 style="font-family: 'Lora', serif; margin-bottom: 20px; font-size: 1.2rem;">Your Financial Interests</h3>
+                        <div id="insights-interests-container" style="display: flex; flex-direction: column; gap: 15px;">
+                            <!-- Populated dynamically by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Past Interactions Timeline -->
+                    <div class="card">
+                        <h3 style="font-family: 'Lora', serif; margin-bottom: 20px; font-size: 1.2rem;">Past Inquiries Timeline</h3>
+                        <div class="timeline-container" id="insights-timeline">
+                            <!-- Populated dynamically by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
         </main>
 
         <!-- AI Assistant Sidebar Overlay -->
